@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Optimizer — подбор игрового ПК</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">P</span> PC<span>Optimizer</span></a>
+    <nav><a href="#builder">Подбор ПК</a><a href="#how">Как это работает</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> УМНЫЙ ПОДБОР КОМПЛЕКТУЮЩИХ</div>
+        <h1>Твой игровой ПК.<br><em>В рамках бюджета.</em></h1>
+        <p>Выбери бюджет или зафиксируй свои комплектующие — алгоритм подберёт остальные детали с учётом совместимости.</p>
+        <a class="primary-link" href="#builder">Подобрать компьютер <b>↘</b></a>
+      </div>
+      <div class="hero-art">
+        <div class="orb"></div>
+        <div class="pc-case">
+          <div class="case-glass"><div class="fan fan-one"></div><div class="fan fan-two"></div><div class="gpu-line"></div></div>
+          <div class="case-front"></div><div class="case-foot"></div>
+        </div>
+        <div class="art-label">BUILD YOUR<br>PERFORMANCE</div>
+      </div>
+    </section>
+
+    <section class="builder section" id="builder">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / КОНФИГУРАТОР</div><h2>Собери свой бюджет</h2></div>
+        <p>Каталог ориентирован на российский рынок.<br>Цены указаны в рублях.</p>
+      </div>
+
+      <div class="budget-panel">
+        <label for="budget">ТВОЙ БЮДЖЕТ</label>
+        <div class="budget-input-wrap"><input id="budget" type="number" min="25000" max="300000" step="1000" value="100000"><span>₽</span></div>
+        <input id="budgetRange" type="range" min="25000" max="300000" step="1000" value="100000">
+        <div class="range-labels"><span>25 000 ₽</span><span>300 000 ₽</span></div>
+        <button id="buildBtn">Подобрать оптимальную сборку <span>→</span></button>
+        <p class="hint">Цены — ориентиры по российским магазинам и агрегаторам на 14.12.2026. Перед покупкой проверь цену и наличие.</p>
+      </div>
+
+      <div class="custom-panel">
+        <div class="custom-heading">
+          <div><div class="eyebrow">02 / СВОИ КОМПЛЕКТУЮЩИЕ</div><h3>Хочешь выбрать детали сам?</h3></div>
+          <p>Выбери модель в списке и включи фиксацию. Алгоритм оставит её и подберёт остальные детали.</p>
+        </div>
+        <div id="componentControls" class="component-controls"></div>
+        <div class="lock-help">Если деталь не зафиксирована, алгоритм может заменить её на более подходящую для бюджета.</div>
+      </div>
+
+      <div id="result" class="result hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="how section" id="how">
+      <div class="eyebrow">03 / ПРИНЦИП РАБОТЫ</div>
+      <h2>Математика помогает<br>собрать лучше.</h2>
+      <div class="steps">
+        <article><span>01</span><h3>Ввод бюджета</h3><p>Пользователь задаёт максимальную сумму, которую готов потратить.</p></article>
+        <article><span>02</span><h3>Перебор вариантов</h3><p>Алгоритм проверяет платформу процессора, тип памяти, мощность блока питания и другие ограничения.</p></article>
+        <article><span>03</span><h3>Оптимальный результат</h3><p>Среди совместимых сборок в пределах бюджета выбирается вариант с высоким условным баллом производительности и небольшим остатком денег.</p></article>
+      </div>
+      <div class="formula"><div class="formula-label">МОДЕЛЬ ОПТИМИЗАЦИИ</div><div class="formula-main">max <i>P</i>(x) &nbsp; при условии &nbsp; <i>C</i>(x) ≤ B</div><p>P — условная производительность · C — стоимость сборки · B — бюджет пользователя</p></div>
+      <div class="sources">
+        <strong>Откуда берутся ориентиры цен?</strong>
+        <p>Цены в каталоге — снимок рынка на 14 декабря 2026 года, а не онлайн-обновление. Для проверки перед покупкой используй каталоги российских магазинов и агрегаторов:</p>
+        <a href="https://itvse.ru/prices/" target="_blank" rel="noopener">IT ВСЁ — динамика цен</a>
+        <a href="https://catalog.cenwise.net/catalog/processory" target="_blank" rel="noopener">Ценвайз — каталог процессоров</a>
+        <a href="https://www.citilink.ru/catalog/processory/" target="_blank" rel="noopener">Ситилинк — процессоры</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-icon">P</span> PC<span>Optimizer</span></a><span>Учебный проект по алгебре · 2026</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
