@@ -2,6 +2,13 @@
 // Это учебный снимок цен: GitHub Pages не обновляет их автоматически.
 const catalog = {
   cpu: [
+    // Бюджетная/предыдущая платформа. Цены для старых деталей — ориентиры, часто это вторичный рынок.
+    {name:"Intel Xeon E5-2650 v2",price:2600,score:35,platform:"LGA2011_DDR3",watts:95,condition:"Б/у"},
+    {name:"Intel Core i3-9100F",price:4500,score:43,platform:"LGA1151_DDR4",watts:65},
+    {name:"AMD Ryzen 5 2600",price:5200,score:52,platform:"AM4",watts:65,condition:"Б/у / остатки"},
+    {name:"AMD Ryzen 5 3600",price:8106,score:66,platform:"AM4",watts:65},
+    {name:"AMD Ryzen 5 3600X",price:9500,score:70,platform:"AM4",watts:95,condition:"Ориентир"},
+    {name:"Intel Core i3-10100F",price:11974,score:59,platform:"LGA1200",watts:65},
     {name:"AMD Ryzen 5 5500",price:9390,score:62,platform:"AM4",watts:65},
     {name:"AMD Ryzen 5 5600",price:9900,score:76,platform:"AM4",watts:65},
     {name:"AMD Ryzen 7 5700X",price:14710,score:88,platform:"AM4",watts:65},
@@ -19,6 +26,10 @@ const catalog = {
     {name:"Intel Core Ultra 5 225F",price:12990,score:91,platform:"LGA1851",watts:65}
   ],
   gpu: [
+    {name:"GeForce GTX 750 1 ГБ",price:3500,score:18,watts:55,condition:"Б/у"},
+    {name:"Radeon RX 560 4 ГБ",price:5500,score:29,watts:80,condition:"Б/у / остатки"},
+    {name:"Radeon RX 580 8 ГБ",price:8500,score:43,watts:185,condition:"Б/у / восстановленная"},
+    {name:"GeForce GTX 1650 4 ГБ",price:12500,score:46,watts:75,condition:"Ориентир"},
     {name:"GeForce RTX 3050 6 ГБ",price:28560,score:42,watts:70},
     {name:"GeForce RTX 3050 8 ГБ",price:36730,score:49,watts:130},
     {name:"GeForce RTX 3060 12 ГБ",price:45140,score:63,watts:170},
@@ -32,6 +43,9 @@ const catalog = {
     {name:"GeForce RTX 5080 16 ГБ",price:239850,score:158,watts:360}
   ],
   ram: [
+    {name:"8 ГБ DDR3 (1×8), 1600 МГц",price:1400,score:3,type:"DDR3"},
+    {name:"16 ГБ DDR3 (2×8), 1600 МГц",price:2600,score:5,type:"DDR3"},
+    {name:"8 ГБ DDR4 (1×8), 2666 МГц",price:2200,score:4,type:"DDR4"},
     {name:"16 ГБ DDR4 (2×8), 3200 МГц",price:11700,score:8,type:"DDR4"},
     {name:"32 ГБ DDR4 (2×16), 3200 МГц",price:22000,score:14,type:"DDR4"},
     {name:"64 ГБ DDR4 (2×32), 3200 МГц",price:35000,score:18,type:"DDR4"},
@@ -40,8 +54,12 @@ const catalog = {
     {name:"64 ГБ DDR5 (2×32), 6000 МГц",price:49000,score:22,type:"DDR5"}
   ],
   board: [
+    {name:"X79 / LGA2011, DDR3",price:4500,platform:"LGA2011_DDR3",ram:"DDR3"},
+    {name:"H310, LGA1151 v2, DDR4",price:5200,platform:"LGA1151_DDR4",ram:"DDR4"},
+    {name:"A320M, AM4, DDR4",price:5500,platform:"AM4",ram:"DDR4"},
     {name:"A520M, AM4, DDR4",price:6500,platform:"AM4",ram:"DDR4"},
     {name:"B550M, AM4, DDR4",price:9500,platform:"AM4",ram:"DDR4"},
+    {name:"H410, LGA1200, DDR4",price:6500,platform:"LGA1200",ram:"DDR4"},
     {name:"B650M, AM5, DDR5",price:15900,platform:"AM5",ram:"DDR5"},
     {name:"B850M, AM5, DDR5",price:19900,platform:"AM5",ram:"DDR5"},
     {name:"H610M, LGA1700, DDR4",price:8500,platform:"LGA1700",ram:"DDR4"},
@@ -51,6 +69,8 @@ const catalog = {
     {name:"B860M, LGA1851, DDR5",price:18900,platform:"LGA1851",ram:"DDR5"}
   ],
   psu: [
+    {name:"400 Вт, базовый",price:2800,watts:400},
+    {name:"450 Вт, 80+ Bronze",price:3500,watts:450},
     {name:"550 Вт, 80+ Bronze",price:4500,watts:550},
     {name:"650 Вт, 80+ Bronze",price:5600,watts:650},
     {name:"750 Вт, 80+ Bronze/Gold",price:7200,watts:750},
@@ -58,17 +78,21 @@ const catalog = {
     {name:"1000 Вт, 80+ Gold",price:12900,watts:1000}
   ],
   ssd: [
+    {name:"SSD SATA 256 ГБ",price:2600,score:1},
+    {name:"SSD SATA 480/512 ГБ",price:4300,score:2},
     {name:"SSD NVMe 500 ГБ",price:7500,score:3},
     {name:"SSD NVMe 1 ТБ",price:12500,score:6},
     {name:"SSD NVMe 2 ТБ",price:23500,score:9}
   ],
   case: [
+    {name:"Бюджетный корпус mATX",price:2500},
     {name:"Корпус mATX с базовой вентиляцией",price:4200},
     {name:"Корпус ATX с 2 вентиляторами",price:5900},
     {name:"Корпус с сетчатой передней панелью и 3 вентиляторами",price:7900},
     {name:"Просторный корпус с хорошим airflow",price:10500}
   ],
   cooler: [
+    {name:"Базовый кулер для CPU до 95 Вт",price:900,maxWatts:95},
     {name:"Башенный кулер 120 мм (до 150 Вт)",price:2500,maxWatts:150},
     {name:"Усиленный башенный кулер (до 220 Вт)",price:4200,maxWatts:220},
     {name:"СЖО 240 мм (до 250 Вт)",price:8500,maxWatts:250}
@@ -90,11 +114,11 @@ const rub = n => `${Math.round(n).toLocaleString("ru-RU")} ₽`;
 function syncBudget(value, fromRange=false) {
   let n = Number(value);
   if (!Number.isFinite(n)) return;
-  n = Math.max(25000, Math.min(300000, Math.round(n/1000)*1000));
+  n = Math.max(18000, Math.min(300000, Math.round(n/1000)*1000));
   budget.value = n;
   range.value = n;
 }
-budget.addEventListener("input", () => { if (budget.value !== "") range.value = Math.max(25000, Math.min(300000, Number(budget.value))); });
+budget.addEventListener("input", () => { if (budget.value !== "") range.value = Math.max(18000, Math.min(300000, Number(budget.value))); });
 budget.addEventListener("change", () => syncBudget(budget.value));
 range.addEventListener("input", () => syncBudget(range.value, true));
 
@@ -164,8 +188,8 @@ function calcBuild(limit, locked) {
         if (cost > limit) continue;
         const performance = gpu.score*1.65 + cpu.score + ram.score + ssd.score;
         const budgetUse = cost/limit;
-        // Балл производительности главный; небольшая надбавка помогает не оставлять большую часть бюджета.
-        const objective = performance + budgetUse*13;
+        // Сочетаем производительность и использование бюджета. Так алгоритм не выбирает слишком дешёвую сборку при большом бюджете.
+        const objective = performance*0.72 + budgetUse*95;
         if (!best || objective > best.objective || (objective===best.objective && cost>best.cost)) {
           best={parts,cost,performance,objective};
         }
@@ -180,8 +204,8 @@ function showError(message) {
 }
 function buildPC() {
   const limit = Number(budget.value);
-  if (!Number.isFinite(limit) || limit < 25000 || limit > 300000) {
-    showError("Укажи бюджет от 25 000 до 300 000 ₽.");
+  if (!Number.isFinite(limit) || limit < 18000 || limit > 300000) {
+    showError("Укажи бюджет от 18 000 до 300 000 ₽.");
     return;
   }
   let locked;
@@ -204,10 +228,10 @@ function buildPC() {
       <div class="total">${rub(best.cost)}</div>
     </div>
     <div class="parts">${best.parts.map(([key,item])=>`
-      <div class="part"><small>${labels[key]} ${locked[key] ? "· ЗАФИКСИРОВАНО" : ""}</small><strong>${item.name}</strong><b>${rub(item.price)}</b></div>
+      <div class="part"><small>${labels[key]} ${locked[key] ? "· ЗАФИКСИРОВАНО" : ""}</small><strong>${item.name}</strong>${item.condition ? `<small class="condition">${item.condition}</small>` : ""}<b>${rub(item.price)}</b></div>
     `).join("")}</div>
     <div class="remaining">Использовано ${percent}% бюджета · Остаток ${rub(leftover)}</div>
-    <p class="result-note">Условный балл производительности: ${best.performance.toFixed(1)}. Алгоритм проверил совместимость платформы, типа памяти, мощности БП и охлаждения. Он старается использовать бюджет максимально полно, но не превышает его. Цены являются ориентировочными и могут измениться. Перед реальной покупкой отдельно проверь точную модель платы, поддержку процессора BIOS, размеры видеокарты и корпуса, разъёмы и качество блока питания.</p>`;
+    <p class="result-note">Условный балл производительности: ${best.performance.toFixed(1)}. Алгоритм проверил совместимость платформы, типа памяти, мощности БП и охлаждения. Он старается использовать бюджет максимально полно, но не превышает его. В бюджетном сегменте часть CPU, GPU и платформ может быть б/у или восстановленной — это отмечено рядом с деталью. Цены являются ориентировочными и могут измениться. 8 ГБ RAM и DDR3 подходят только для очень экономной/старой сборки; для современного игрового ПК лучше 16 ГБ DDR4 или DDR5. Перед покупкой проверь точную модель платы, BIOS, размеры, разъёмы и качество блока питания.</p>`;
   result.scrollIntoView({behavior:"smooth",block:"start"});
 }
 buildBtn.addEventListener("click", buildPC);
